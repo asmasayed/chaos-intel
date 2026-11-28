@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-intel.internal/schemas/telemetry.schema.json",
+  "title": "Telemetry",
+  "description": "Correlated telemetry window record combining metrics and log references for an experiment window.",
+  "type": "object",
+  "required": [
+    "id",
+    "run_id",
+    "application_id",
+    "window_type",
+    "start_time",
+    "end_time",
+    "metrics",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "application_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "service_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "window_type": {
+      "type": "string",
+      "enum": ["BASELINE", "EXPERIMENT", "RECOVERY"]
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "error_rate_percent": { "type": "number" },
+        "http_5xx_count": { "type": "integer" },
+        "latency_p50_ms": { "type": "number" },
+        "latency_p95_ms": { "type": "number" },
+        "latency_p99_ms": { "type": "number" },
+        "cpu_usage_percent": { "type": "number" },
+        "memory_usage_percent": { "type": "number" },
+        "active_connections": { "type": "integer" }
+      }
+    },
+    "log_summary": {
+      "type": "object",
+      "properties": {
+        "total_errors": { "type": "integer" },
+        "critical_snippets": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "trace_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

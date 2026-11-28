@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-intel.internal/schemas/report.schema.json",
+  "title": "Report",
+  "description": "Executive and technical resilience evaluation report referencing Findings and Recommendations.",
+  "type": "object",
+  "required": [
+    "id",
+    "application_id",
+    "title",
+    "executive_summary",
+    "resilience_score",
+    "findings_count",
+    "findings_ids",
+    "recommendations_ids",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "application_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "title": {
+      "type": "string"
+    },
+    "executive_summary": {
+      "type": "string",
+      "description": "High-level overview of resilience posture and key discoveries."
+    },
+    "resilience_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "Calculated score from 0 to 100 based on test survival rate and severity of findings."
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "tests_executed": { "type": "integer" },
+        "tests_passed": { "type": "integer" },
+        "experiments_executed": { "type": "integer" },
+        "experiments_survived": { "type": "integer" }
+      }
+    },
+    "findings_count": {
+      "type": "object",
+      "properties": {
+        "critical": { "type": "integer" },
+        "high": { "type": "integer" },
+        "medium": { "type": "integer" },
+        "low": { "type": "integer" }
+      }
+    },
+    "findings_ids": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "recommendations_ids": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

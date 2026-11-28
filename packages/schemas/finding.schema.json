@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-intel.internal/schemas/finding.schema.json",
+  "title": "Finding",
+  "description": "Detected resilience issue, failure observation, or architectural defect with evidence.",
+  "type": "object",
+  "required": [
+    "id",
+    "application_id",
+    "service_id",
+    "severity",
+    "category",
+    "title",
+    "observed_behavior",
+    "evidence",
+    "probable_root_cause",
+    "impact",
+    "confidence",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "application_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "service_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "experiment_run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "test_run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "TIMEOUT_FAILURE",
+        "CASCADING_FAILURE",
+        "RESOURCE_EXHAUSTION",
+        "UNHANDLED_EXCEPTION",
+        "CIRCUIT_BREAKER_ABSENT",
+        "DATA_INCONSISTENCY",
+        "RECOVERY_FAILURE"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "observed_behavior": {
+      "type": "string",
+      "description": "What actually happened when the failure was injected or test was executed."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "description", "uri"],
+        "properties": {
+          "type": { "type": "string", "enum": ["METRIC_SPIKE", "LOG_SNIPPET", "SCREENSHOT", "TRACE"] },
+          "description": { "type": "string" },
+          "uri": { "type": "string" }
+        }
+      }
+    },
+    "probable_root_cause": {
+      "type": "string",
+      "description": "Temporal correlation and graph dependency explanation."
+    },
+    "impact": {
+      "type": "string",
+      "description": "User-facing or downstream blast radius impact."
+    },
+    "recovery": {
+      "type": "string",
+      "description": "How the system recovered (or failed to recover) once fault cleared."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

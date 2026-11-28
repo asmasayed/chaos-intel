@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-intel.internal/schemas/experiment.schema.json",
+  "title": "Experiment",
+  "description": "Definition of a controlled chaos experiment candidate or executable plan.",
+  "type": "object",
+  "required": [
+    "id",
+    "application_id",
+    "name",
+    "target_service_id",
+    "fault_type",
+    "parameters",
+    "duration_seconds",
+    "blast_radius_percent",
+    "rollback_strategy",
+    "environment",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "application_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "description": "Descriptive title for the experiment."
+    },
+    "hypothesis": {
+      "type": "string",
+      "description": "Failure hypothesis (e.g. When database latency increases by 300ms, API should return cached response rather than 504)."
+    },
+    "target_service_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "fault_type": {
+      "type": "string",
+      "enum": [
+        "CONTAINER_KILL",
+        "NETWORK_LATENCY",
+        "PACKET_LOSS",
+        "CPU_STRESS",
+        "MEMORY_STRESS",
+        "KUBERNETES_POD_KILL"
+      ]
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Fault-specific configuration (e.g. latency_ms, jitter_ms, loss_percent, cpu_cores)."
+    },
+    "duration_seconds": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 600,
+      "description": "Maximum injection duration before watchdog triggers automatic rollback."
+    },
+    "blast_radius_percent": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 33,
+      "description": "Percentage of target service replicas/containers impacted."
+    },
+    "rollback_strategy": {
+      "type": "string",
+      "enum": ["AUTO_WATCHDOG", "MANUAL_APPROVAL", "IMMEDIATE_ON_HEALTHCHECK_BREACH"],
+      "default": "AUTO_WATCHDOG"
+    },
+    "environment": {
+      "type": "string",
+      "enum": ["local", "test", "staging"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

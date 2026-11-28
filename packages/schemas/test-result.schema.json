@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-intel.internal/schemas/test-result.schema.json",
+  "title": "TestResult",
+  "description": "Normalized test execution result returned by P2 workers to P3.",
+  "type": "object",
+  "required": [
+    "id",
+    "run_id",
+    "status",
+    "duration_ms",
+    "step_results",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASSED", "FAILED", "CANCELLED"]
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "steps_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "steps_passed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "steps_failed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "step_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step_id", "status", "duration_ms"],
+        "properties": {
+          "step_id": { "type": "string" },
+          "status": { "type": "string", "enum": ["PASSED", "FAILED", "SKIPPED"] },
+          "duration_ms": { "type": "integer" },
+          "error": { "type": "string" },
+          "evidence_uris": {
+            "type": "array",
+            "items": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    },
+    "metrics_summary": {
+      "type": "object",
+      "properties": {
+        "throughput_rps": { "type": "number" },
+        "latency_p50_ms": { "type": "number" },
+        "latency_p90_ms": { "type": "number" },
+        "latency_p95_ms": { "type": "number" },
+        "latency_p99_ms": { "type": "number" },
+        "error_rate_percent": { "type": "number" }
+      }
+    },
+    "logs_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "screenshot_uris": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" }
+    },
+    "trace_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

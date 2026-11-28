@@ -1,0 +1,18 @@
+services:
+  order-service:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres-db:5432/ecommerce
+      - REDIS_URL=redis://redis-cache:6379/0
+
+  postgres-db:
+    image: postgres:16-alpine
+    ports:
+      - "5433:5432"
+
+  redis-cache:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"

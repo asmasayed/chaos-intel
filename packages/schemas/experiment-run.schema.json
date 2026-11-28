@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-intel.internal/schemas/experiment-run.schema.json",
+  "title": "ExperimentRun",
+  "description": "State tracking of a chaos experiment execution through the 8-state lifecycle.",
+  "type": "object",
+  "required": [
+    "id",
+    "experiment_id",
+    "application_id",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "experiment_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "application_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "QUEUED",
+        "VALIDATING",
+        "APPROVED",
+        "RUNNING",
+        "OBSERVING",
+        "ANALYZING",
+        "COMPLETED",
+        "FAILED",
+        "ROLLED_BACK"
+      ]
+    },
+    "requester_user_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "approver_user_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "executor_worker_id": {
+      "type": "string"
+    },
+    "baseline_window": {
+      "type": "object",
+      "properties": {
+        "start_time": { "type": "string", "format": "date-time" },
+        "end_time": { "type": "string", "format": "date-time" }
+      }
+    },
+    "experiment_window": {
+      "type": "object",
+      "properties": {
+        "start_time": { "type": "string", "format": "date-time" },
+        "end_time": { "type": "string", "format": "date-time" }
+      }
+    },
+    "recovery_window": {
+      "type": "object",
+      "properties": {
+        "start_time": { "type": "string", "format": "date-time" },
+        "end_time": { "type": "string", "format": "date-time" }
+      }
+    },
+    "rollback_triggered": {
+      "type": "boolean",
+      "default": false
+    },
+    "rollback_reason": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-intel.internal/schemas/test-run.schema.json",
+  "title": "TestRun",
+  "description": "Represents a requested or executing test job dispatched to P2 workers.",
+  "type": "object",
+  "required": [
+    "id",
+    "application_id",
+    "run_type",
+    "status",
+    "actions",
+    "environment",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "application_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "service_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "run_type": {
+      "type": "string",
+      "enum": ["UI", "API", "PERFORMANCE"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["QUEUED", "RUNNING", "PASSED", "FAILED", "CANCELLED"]
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["step_id", "action_type", "parameters"],
+        "properties": {
+          "step_id": { "type": "string" },
+          "action_type": { "type": "string" },
+          "parameters": { "type": "object" },
+          "expected_outcome": { "type": "string" }
+        }
+      }
+    },
+    "environment": {
+      "type": "string",
+      "default": "local"
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600,
+      "default": 300
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

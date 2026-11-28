@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-intel.internal/schemas/application.schema.json",
+  "title": "Application",
+  "description": "Canonical representation of an analyzed application in the CHAOS-INTEL platform.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "source_reference",
+    "technologies",
+    "services",
+    "criticality",
+    "analysis_version",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the application (UUIDv4)."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name of the application."
+    },
+    "source_reference": {
+      "type": "string",
+      "description": "Git repository URL, archive URI, or local path scanned."
+    },
+    "technologies": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Detected languages, runtimes, and core frameworks (e.g., Python, FastAPI, React, PostgreSQL)."
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "List of service UUIDs belonging to this application."
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_service", "target_service", "dependency_type", "confidence", "evidence"],
+        "properties": {
+          "source_service": { "type": "string", "description": "Source service name or ID." },
+          "target_service": { "type": "string", "description": "Target service name or external dependency." },
+          "dependency_type": {
+            "type": "string",
+            "enum": ["HTTP", "DATABASE", "CACHE", "MESSAGE", "FILESYSTEM", "EXTERNAL"]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Confidence score of the detected dependency."
+          },
+          "evidence": {
+            "type": "string",
+            "description": "Code location, manifest line, or config key supporting this dependency."
+          }
+        }
+      }
+    },
+    "apis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "method": { "type": "string", "enum": ["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"] },
+          "service_id": { "type": "string", "format": "uuid" }
+        }
+      }
+    },
+    "environments": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["local", "test"]
+    },
+    "entry_points": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Main application entry points or external gateway URLs."
+    },
+    "criticality": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "risk_indicators": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of flagged architectural risks (e.g., UNPROTECTED_EXTERNAL_API, MISSING_RETRY)."
+    },
+    "analysis_version": {
+      "type": "string",
+      "description": "Semantic version of the analyzer pipeline that generated this model."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp of creation."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp of last update."
+    }
+  },
+  "additionalProperties": false
+}

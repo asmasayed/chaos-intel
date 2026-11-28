@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chaos-intel.internal/schemas/service.schema.json",
+  "title": "Service",
+  "description": "Canonical representation of an individual service or component within an application.",
+  "type": "object",
+  "required": [
+    "id",
+    "application_id",
+    "name",
+    "type",
+    "technology",
+    "source_path",
+    "criticality",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the service (UUIDv4)."
+    },
+    "application_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Parent application UUID."
+    },
+    "name": {
+      "type": "string",
+      "description": "Service name (e.g., auth-service, payment-gateway, redis-cache)."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["frontend", "service", "database", "cache", "queue", "external_api", "other"],
+      "description": "Architecture component category."
+    },
+    "technology": {
+      "type": "string",
+      "description": "Primary framework/runtime (e.g., FastAPI, Express, PostgreSQL, Redis)."
+    },
+    "source_path": {
+      "type": "string",
+      "description": "Relative file path or directory within repository containing service source."
+    },
+    "ports": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "description": "List of exposed network ports when known."
+    },
+    "endpoints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Known HTTP or RPC endpoints."
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["target_service", "dependency_type", "confidence"],
+        "properties": {
+          "target_service": { "type": "string" },
+          "dependency_type": {
+            "type": "string",
+            "enum": ["HTTP", "DATABASE", "CACHE", "MESSAGE", "FILESYSTEM", "EXTERNAL"]
+          },
+          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "criticality": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Flexible key-value pairs for framework-specific attributes."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
